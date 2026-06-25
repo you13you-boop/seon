@@ -26,3 +26,12 @@ export type ProjectInput = Pick<
   Project,
   'name' | 'director' | 'submitted_at' | 'presented_at' | 'bid_opened_at' | 'amount' | 'note'
 >
+
+export type UserRole = 'pending' | 'approved' | 'admin'
+
+export interface UserApproval {
+  id: string
+  email: string
+  role: UserRole
+  created_at: string
+}

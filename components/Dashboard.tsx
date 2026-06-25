@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import LogoutButton from './LogoutButton'
 import dynamic from 'next/dynamic'
 import { fetchProjects, fetchWeeklyConfig, deleteProject } from '@/lib/supabase'
 import type { Project, WeeklyConfig } from '@/lib/types'
@@ -107,6 +108,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-white">
+      <div className="flex justify-end px-4 pt-2"><LogoutButton /></div>
       <div className="max-w-screen-xl mx-auto px-8 py-8 space-y-6">
         <WeekHeader
           config={config}

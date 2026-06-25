@@ -1,12 +1,15 @@
 import { createClient } from '@supabase/supabase-js'
 import type { Project, ProjectInput, WeeklyConfig } from './types'
 
-export const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+function getSupabase() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
+}
 
 export async function fetchProjects(): Promise<Project[]> {
+  const supabase = getSupabase()
   const { data, error } = await supabase
     .from('projects')
     .select('*')
@@ -16,11 +19,13 @@ export async function fetchProjects(): Promise<Project[]> {
 }
 
 export async function fetchWeeklyConfig(): Promise<WeeklyConfig | null> {
+  const supabase = getSupabase()
   const { data } = await supabase.from('weekly_config').select('*').single()
   return data
 }
 
 export async function createProject(input: ProjectInput): Promise<Project> {
+  const supabase = getSupabase()
   const { data: existing } = await supabase
     .from('projects')
     .select('order_num')
@@ -39,6 +44,7 @@ export async function createProject(input: ProjectInput): Promise<Project> {
 }
 
 export async function updateProject(id: string, input: Partial<ProjectInput>): Promise<Project> {
+  const supabase = getSupabase()
   const { data, error } = await supabase
     .from('projects')
     .update(input)
@@ -50,6 +56,7 @@ export async function updateProject(id: string, input: Partial<ProjectInput>): P
 }
 
 export async function deleteProject(id: string): Promise<void> {
+  const supabase = getSupabase()
   const { error } = await supabase.from('projects').delete().eq('id', id)
   if (error) throw error
 }
@@ -58,6 +65,7 @@ export async function updateWeeklyConfig(
   weekStart: string,
   weekEnd: string
 ): Promise<WeeklyConfig> {
+  const supabase = getSupabase()
   const { data, error } = await supabase
     .from('weekly_config')
     .upsert({ id: 1, week_start: weekStart, week_end: weekEnd })
